@@ -56,6 +56,13 @@ class FlightControllerIntegrationTest {
 	}
 
 	@Test
+	void returnsNotFoundForMissingFlightRequestParamLookup() throws Exception {
+		mockMvc.perform(get("/api/flight").param("id", "999"))
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.message").value("flight is not available:999"));
+	}
+
+	@Test
 	void createsUpdatesAndDeletesFlight() throws Exception {
 		String newFlight = """
 				{
@@ -69,7 +76,7 @@ class FlightControllerIntegrationTest {
 		mockMvc.perform(post("/api/flight")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content(newFlight))
-				.andExpect(status().isOk());
+				.andExpect(status().isCreated());
 
 		mockMvc.perform(get("/api/flights"))
 				.andExpect(status().isOk())
@@ -102,5 +109,27 @@ class FlightControllerIntegrationTest {
 		mockMvc.perform(get("/api/flights"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$", hasSize(8)));
+	}
+
+	@Test
+	void returnsNotFoundWhenUpdatingOrDeletingMissingFlight() throws Exception {
+		String updatedFlight = """
+				{
+				  "flightName": "UNKNOWN",
+				  "source": "AAA",
+				  "destination": "BBB",
+				  "price": 999
+				}
+				""";
+
+		mockMvc.perform(put("/api/flight/999")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(updatedFlight))
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.message").value("flight is not available:999"));
+
+		mockMvc.perform(delete("/api/flight/999"))
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.message").value("flight is not available:999"));
 	}
 }

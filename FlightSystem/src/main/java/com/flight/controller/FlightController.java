@@ -1,7 +1,4 @@
 package com.flight.controller;
-import java.util.ArrayList;
-//import java.util.*;
-//import java.util.List;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,13 +16,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-//import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.flight.error.NullException;
 import com.flight.error.ResourceNotFound;
 import com.flight.model.Flight;
-import com.flight.service.FlightService;
 import com.flight.service.IFlightService;
 
 @CrossOrigin(origins="http://localhost:4200")
@@ -40,12 +36,11 @@ public class FlightController {
 	
 	
 
-
+	
 	@GetMapping("/fly")
 	@ResponseBody
 	ResponseEntity<List<Flight>> showAll() {
 		List<Flight> flightList = flightService.findAllflights();
-		System.out.println(flightList);
 		return new ResponseEntity<List<Flight>>(flightList, HttpStatus.OK);
 	}
 
@@ -54,7 +49,6 @@ public class FlightController {
 		return ("List of flights added");
 	}
 	
-	ArrayList<Flight> arr=new ArrayList<Flight>();
 	@GetMapping(path= "/flights", produces= {MediaType.APPLICATION_JSON_VALUE})
 	List<Flight> flights() {
 		return flightService.findAllflights();
@@ -65,23 +59,22 @@ public class FlightController {
 	{return flightService.getFlightById(id);}
 	
 	@GetMapping("/flight")
-	public Flight getflight(@RequestParam(defaultValue="1") int id) {
+	public Flight getflight(@RequestParam(defaultValue="1") int id) throws ResourceNotFound {
 		return flightService.getflight(id);
 	}
 		
 	@DeleteMapping("/flight/{id}")
-	Optional<Flight> deleteByflightId(@PathVariable int id)
+	Optional<Flight> deleteByflightId(@PathVariable int id) throws ResourceNotFound
 	{return flightService.deleteFlight(id);}
 	
 	@PostMapping ("/flight")
+	@ResponseStatus(HttpStatus.CREATED)
 	public Flight createFlight (@RequestBody Flight newflight) {
 		flightService.createFlight(newflight);
 		return newflight;
 	}
 	@PutMapping("/flight/{id}")
-	public Flight updateFlight(@RequestBody Flight nf,@PathVariable int id) {
-		
-		flightService.update(nf,id);
-		return nf;
+	public Flight updateFlight(@RequestBody Flight nf,@PathVariable int id) throws ResourceNotFound {
+		return flightService.update(nf,id);
 	}
 }
