@@ -7,9 +7,9 @@ import com.flight.model.*;
 public interface IFlightService {
 	
 	List<Flight> findAllflights();
-	Flight getflight(int flightNo);
-	Optional<Flight> deleteFlight(int flightNo);
+	Flight getflight(int flightNo) throws ResourceNotFound;
+	Optional<Flight> deleteFlight(int flightNo) throws ResourceNotFound;
 	int createFlight(Flight newFlight);
 	Flight getFlightById(int id) throws ResourceNotFound, NullException;
-	int update(Flight nf, int id);
+	Flight update(Flight nf, int id) throws ResourceNotFound;
 }

@@ -25,24 +25,17 @@ public class FlightService implements IFlightService{
 	}
 
 	@Override
-	public Flight getflight(int flightNo) {
-		// TODO Auto-generated method stub
-		return null;
+	public Flight getflight(int flightNo) throws ResourceNotFound {
+		return flightDAO.findbyId(flightNo)
+				.orElseThrow(() -> new ResourceNotFound("flight is not available:" + flightNo));
 	}
 
 	@Override
-	public Optional<Flight> deleteFlight(int flightNo) {
-		// TODO Auto-generated method stub
-		Optional<Flight> deletedFlight = null;
-		try {
-			deletedFlight = flightDAO.deleteByflightId(flightNo);
-		} catch (Exception e) {
-			
-			e.printStackTrace();
-			
-		}
-		
-		return deletedFlight;
+	public Optional<Flight> deleteFlight(int flightNo) throws ResourceNotFound {
+		Flight deletedFlight = flightDAO.findbyId(flightNo)
+				.orElseThrow(() -> new ResourceNotFound("flight is not available:" + flightNo));
+		flightDAO.deleteByflightId(flightNo);
+		return Optional.of(deletedFlight);
 	}
 
 	@Override
@@ -56,8 +49,12 @@ public class FlightService implements IFlightService{
 		Flight updatedflight = flightDAO.findbyId(id).orElseThrow(()-> new ResourceNotFound ("flight is not available:"+id));
 		return updatedflight;
 	}
-	public int update(Flight f,int id) {
-		return flightDAO.updateFlight(f, id);
+	public Flight update(Flight f,int id) throws ResourceNotFound {
+		flightDAO.findbyId(id)
+				.orElseThrow(() -> new ResourceNotFound("flight is not available:" + id));
+		flightDAO.updateFlight(f, id);
+		f.setId(id);
+		return f;
 	}
 			
 	

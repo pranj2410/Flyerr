@@ -8,13 +8,13 @@
 		<version>3.0.2</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.banking</groupId>
-	<artifactId>05-BasicBankingSystem</artifactId>
+	<groupId>com.flight</groupId>
+	<artifactId>FlightSystem</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>05-BasicBankingSystem</name>
-	<description>Demo project for Spring Boot</description>
+	<name>FlightSystem</name>
+	<description>Flight management REST API</description>
 	<properties>
-		<java.version>8</java.version>
+		<java.version>17</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
