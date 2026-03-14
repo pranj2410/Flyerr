@@ -28,8 +28,8 @@ public class FlightDAO {
 	}
 	
 	public Optional<Flight> findbyId(int id) {
-		String sql="select * from Flight where id='"+id+"' ";
-		return jdbcTemplate.query(sql, rowMapper)
+		String sql = "select * from Flight where id = ?";
+		return jdbcTemplate.query(sql, rowMapper, id)
 				.stream()
 				.findFirst();
 	}
@@ -38,19 +38,18 @@ public class FlightDAO {
 	public Optional<Flight> deleteByflightId(int id) {
 		Optional<Flight> deletedFlight = findbyId(id);
 		
-		String sql=" delete from Flight where id='"+id+"' ";
-		 jdbcTemplate.execute(sql);
+		String sql = "delete from Flight where id = ?";
+		jdbcTemplate.update(sql, id);
 		 return deletedFlight;
 	}
 	
 	public int saveFlight(Flight e) {
-		System.out.println(e.toString());
-		String query="insert into Flight(flight_name, Source, Destination, Price) values( '" + e.getFlightName()+"','"+e.getSource()+"','"+e.getDestination()+"','"+(int)e.getPrice()+"')";
-		return jdbcTemplate.update(query);
+		String query = "insert into Flight(flight_name, Source, Destination, Price) values (?, ?, ?, ?)";
+		return jdbcTemplate.update(query, e.getFlightName(), e.getSource(), e.getDestination(), e.getPrice());
 	}
 	public int updateFlight(Flight fl,int i)
 	{
-		String query="Update Flight set flight_name='"+fl.getFlightName()+"',source='"+fl.getSource() + "',destination='"+fl.getDestination() + "',price='"+(int)fl.getPrice() + "' where id ='" + i +"'";
-		return jdbcTemplate.update(query);
+		String query = "update Flight set flight_name = ?, source = ?, destination = ?, price = ? where id = ?";
+		return jdbcTemplate.update(query, fl.getFlightName(), fl.getSource(), fl.getDestination(), fl.getPrice(), i);
 	}
 }

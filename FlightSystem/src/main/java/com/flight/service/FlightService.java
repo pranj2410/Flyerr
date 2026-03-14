@@ -26,8 +26,7 @@ public class FlightService implements IFlightService{
 
 	@Override
 	public Flight getflight(int flightNo) {
-		// TODO Auto-generated method stub
-		return null;
+		return flightDAO.findbyId(flightNo).orElse(null);
 	}
 
 	@Override
